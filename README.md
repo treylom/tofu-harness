@@ -46,7 +46,7 @@ claude plugin marketplace add treylom/tofu-harness
 /plugin install tofu-harness@tofu-harness
 ```
 
-If you installed `tofu-harness@tofu-harness` before and want to move: `claude plugin uninstall tofu-harness@tofu-harness --keep-data`, then install from tofukyung-plugins. Do not keep both.
+If you installed `tofu-harness@tofu-harness` before and want to move: turn the old one off (`claude plugin disable tofu-harness@tofu-harness`), install from tofukyung-plugins, check it, then uninstall the old one in the same scope. Steps (Korean): [moving guide](https://github.com/treylom/tofukyung-plugins#예전-저장소별-마켓플레이스에서-옮기기). Do not keep both on.
 
 Then, in your agent: **`set up the harness`** — or run [`/harness-help`](skills/harness-help/SKILL.md) first to see what you already have.
 

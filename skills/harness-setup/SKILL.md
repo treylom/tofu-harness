@@ -53,7 +53,7 @@ Order matters; later steps import from earlier ones.
 /plugin install tofable-kit@tofukyung-plugins
 ```
 
-The marketplace lists this bundle as `tofable-kit`; the commands are the same. If `tofu-harness@tofu-harness` is already installed, either keep it, or move: `claude plugin uninstall tofu-harness@tofu-harness --keep-data`, then install. Never enable both.
+The marketplace lists this bundle as `tofable-kit`; the commands are the same. If `tofu-harness@tofu-harness` is already installed, either keep it, or move: `claude plugin disable tofu-harness@tofu-harness`, install, check with `claude plugin list`, then uninstall the old one in the same scope (`--scope` if it was not `user`). Never enable both.
 
 Codex CLI (skills only). The same marketplace lists it as `tofu-harness`.
 
