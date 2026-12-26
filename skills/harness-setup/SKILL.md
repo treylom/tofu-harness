@@ -49,6 +49,24 @@ Order matters; later steps import from earlier ones.
 ### 2a. This bundle's skills
 
 ```
+/plugin marketplace add treylom/tofukyung-plugins
+/plugin install tofable-kit@tofukyung-plugins
+```
+
+The marketplace lists this bundle as `tofable-kit`; the commands are the same. If `tofu-harness@tofu-harness` is already installed, either keep it, or move: `claude plugin uninstall tofu-harness@tofu-harness --keep-data`, then install. Never enable both.
+
+Codex CLI (skills only):
+
+```
+codex plugin marketplace add treylom/tofukyung-plugins
+codex plugin add tofable-kit@tofukyung-plugins
+```
+
+Tell the user: Claude Code keeps auto-update off for third-party marketplaces at first. We recommend turning it on: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. It applies to every plugin you installed from this marketplace.
+
+The repository's own marketplace is the other way:
+
+```
 /plugin marketplace add treylom/tofu-harness
 /plugin install tofu-harness@tofu-harness
 ```
@@ -63,7 +81,7 @@ Install each with `/plugin marketplace add <source>` then `/plugin install <plug
 |---|---|---|---|
 | **conversation memory** | `jung-wan-kim/memory-bank` → `memory-bank@memory-bank-dev` | Recall across sessions — decisions and solutions from past conversations survive a context reset | Searching for something you discussed earlier and getting it back **with the right date** |
 | **structured brainstorming** | `Q00/ouroboros` → `ouroboros@ouroboros` | Turns a vague idea into a decided spec via parallel adversarial review instead of one linear pass | Running one round and getting back reviewer output, not just an echo |
-| **knowledge capture** | `treylom/knowledge-manager` → `km@knowledge-manager` | Captures sources (web, files, notes) into a linked knowledge base instead of a folder of orphans | Capturing one page and confirming the note has working links, not just text |
+| **knowledge capture** | `treylom/tofukyung-plugins` → `km@tofukyung-plugins` (skip if `km@knowledge-manager` is already installed; never enable both) | Captures sources (web, files, notes) into a linked knowledge base instead of a folder of orphans | Capturing one page and confirming the note has working links, not just text |
 
 **Conversation memory needs a disk pre-flight.** It copies your conversation archive and builds an index beside it. Measured ratios on a real corpus: archive ≈ **0.77×** the source transcripts, index ≈ **0.22×**. So budget **≈ 1× the size of your transcript directory**, and require **2× free** before starting. Check first:
 

@@ -22,9 +22,29 @@
 **짧게 말하면: 플러그인 설치하고, 에이전트에게 _"하네스 설치해줘"_ 라고 하면 된다.** 그러면 [`/harness-setup`](skills/harness-setup/SKILL.md) 이 순서대로 전부 깔고, **각 조각이 실제로 동작하는 걸 확인한 뒤에야** 완료라고 말한다. 이 README 에서 딱 한 줄만 읽는다면 이 줄이다.
 
 ```
+/plugin marketplace add treylom/tofukyung-plugins
+/plugin install tofable-kit@tofukyung-plugins
+```
+
+마켓 목록에서는 이 플러그인의 이름이 `tofable-kit` 입니다. 명령 이름(`/tofable`, `/harness-setup` …)은 같습니다.
+
+Codex CLI 는 아래 두 줄입니다(스킬만 들어갑니다. 이 설치는 시험하지 못했습니다):
+
+```
+codex plugin marketplace add treylom/tofukyung-plugins
+codex plugin add tofable-kit@tofukyung-plugins
+```
+
+Claude Code 는 외부 마켓의 자동 업데이트가 처음에는 꺼져 있습니다. 켜 두시길 권합니다: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. 이 마켓에서 설치한 플러그인에 모두 적용됩니다.
+
+이 저장소의 마켓으로 바로 설치하는 방법도 그대로 됩니다:
+
+```
 claude plugin marketplace add treylom/tofu-harness
 /plugin install tofu-harness@tofu-harness
 ```
+
+전에 `tofu-harness@tofu-harness` 로 설치했고 옮기려면: `claude plugin uninstall tofu-harness@tofu-harness --keep-data` 뒤 tofukyung-plugins 로 설치하세요. 둘 다 켜 두지 마세요.
 
 그 다음 에이전트에게: **`하네스 설치해줘`** — 아니면 [`/harness-help`](skills/harness-help/SKILL.md) 로 지금 뭐가 깔려 있는지부터 보면 된다.
 
@@ -84,6 +104,13 @@ claude plugin marketplace add treylom/tofu-harness
 **이것만은 선택이 아니다**: 규칙 파일에는 배포 환경마다 다른 값을 넣을 `▶ Fill in:` 자리가 있다. **자리가 빈 규칙은 «약한 규칙»이 아니라 «꺼진 규칙»**이고, 조용히 실패한다 — 오류도 로그도 없이 그냥 한 번도 안 걸린다. `/harness-setup` 과 `/harness-help` 가 개수를 세어 준다.
 
 ### 나중에 갱신할 때
+
+```
+claude plugin marketplace update tofukyung-plugins
+claude plugin update tofable-kit@tofukyung-plugins
+```
+
+이 저장소의 마켓으로 설치했다면:
 
 ```
 claude plugin marketplace update tofu-harness

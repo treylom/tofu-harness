@@ -22,9 +22,29 @@ Plugin packaging is **skill-only**. The gates under [`hooks/`](hooks/) install s
 **The short version: install the plugin, then say _"set up the harness"_ to your agent.** That runs [`/harness-setup`](skills/harness-setup/SKILL.md), which does the whole sequence in order and proves each piece works before claiming it. If you only ever read one line of this README, that's the line.
 
 ```
+/plugin marketplace add treylom/tofukyung-plugins
+/plugin install tofable-kit@tofukyung-plugins
+```
+
+The marketplace lists this plugin as `tofable-kit`. The commands stay the same (`/tofable`, `/harness-setup` …).
+
+On Codex CLI (skills only; we have not trial-run this install):
+
+```
+codex plugin marketplace add treylom/tofukyung-plugins
+codex plugin add tofable-kit@tofukyung-plugins
+```
+
+Claude Code keeps auto-update off for third-party marketplaces at first. We recommend turning it on: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. It applies to every plugin you installed from this marketplace.
+
+Installing straight from this repository's marketplace still works:
+
+```
 claude plugin marketplace add treylom/tofu-harness
 /plugin install tofu-harness@tofu-harness
 ```
+
+If you installed `tofu-harness@tofu-harness` before and want to move: `claude plugin uninstall tofu-harness@tofu-harness --keep-data`, then install from tofukyung-plugins. Do not keep both.
 
 Then, in your agent: **`set up the harness`** — or run [`/harness-help`](skills/harness-help/SKILL.md) first to see what you already have.
 
@@ -84,6 +104,13 @@ Read this as "the failure it prevents", not "the feature it adds":
 **One thing that is not optional:** rule files ship with `▶ Fill in:` markers for values specific to your deployment. **A rule with an unfilled marker is not a weaker rule — it is an inactive one**, and it fails silently: no error, no log line, just a gate that has never once fired. `/harness-setup` and `/harness-help` both count them for you.
 
 ### Updating later
+
+```
+claude plugin marketplace update tofukyung-plugins
+claude plugin update tofable-kit@tofukyung-plugins
+```
+
+If you installed from this repository's own marketplace:
 
 ```
 claude plugin marketplace update tofu-harness
