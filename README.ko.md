@@ -21,30 +21,32 @@
 
 **짧게 말하면: 플러그인 설치하고, 에이전트에게 _"하네스 설치해줘"_ 라고 하면 된다.** 그러면 [`/harness-setup`](skills/harness-setup/SKILL.md) 이 순서대로 전부 깔고, **각 조각이 실제로 동작하는 걸 확인한 뒤에야** 완료라고 말한다. 이 README 에서 딱 한 줄만 읽는다면 이 줄이다.
 
+Claude Code 대화창에 한 줄씩 입력한다.
+
 ```
 /plugin marketplace add treylom/tofukyung-plugins
 /plugin install tofable-kit@tofukyung-plugins
 ```
 
-마켓 목록에서는 이 플러그인의 이름이 `tofable-kit` 입니다. 명령 이름(`/tofable`, `/harness-setup` …)은 같습니다.
+마켓 목록에서는 이 플러그인의 이름이 `tofable-kit` 이다. 명령 이름(`/tofable`, `/harness-setup` …)은 같다.
 
-Codex CLI 는 아래 두 줄입니다(스킬만 들어갑니다. 이 설치는 시험하지 못했습니다):
+Claude Code 는 외부 마켓의 자동 업데이트가 처음에는 꺼져 있다. 켜 두기를 권한다: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. 이 마켓에서 설치한 플러그인에 모두 적용된다.
+
+Codex CLI 에서는 이 저장소의 마켓으로 설치한다. tofukyung-plugins 의 `tofable-kit` 항목은 아직 Codex 에서 설치되지 않는다. 마켓 목록의 이름과 플러그인 이름(`tofu-harness`)이 달라 Codex 가 거절한다. 들어가는 것은 스킬뿐이다. Codex 에서 검증 게이트까지 쓰려면 아래 표의 `fable-ish-codex` 를 본다. 설치와 스킬 다섯 개가 목록에 나오는 것은 codex-cli 0.174.0 에서 확인했고, 스킬을 끝까지 돌려 보지는 않았다. 터미널에서 입력한다.
 
 ```
-codex plugin marketplace add treylom/tofukyung-plugins
-codex plugin add tofable-kit@tofukyung-plugins
+codex plugin marketplace add treylom/tofu-harness
+codex plugin add tofu-harness@tofu-harness
 ```
 
-Claude Code 는 외부 마켓의 자동 업데이트가 처음에는 꺼져 있습니다. 켜 두시길 권합니다: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. 이 마켓에서 설치한 플러그인에 모두 적용됩니다.
-
-이 저장소의 마켓으로 바로 설치하는 방법도 그대로 됩니다:
+Claude Code 에서 이 저장소의 마켓으로 바로 설치하는 방법도 그대로 된다. 첫 줄은 터미널에서, 둘째 줄은 대화창에서 입력한다.
 
 ```
 claude plugin marketplace add treylom/tofu-harness
 /plugin install tofu-harness@tofu-harness
 ```
 
-전에 `tofu-harness@tofu-harness` 로 설치했고 옮기려면: `claude plugin uninstall tofu-harness@tofu-harness --keep-data` 뒤 tofukyung-plugins 로 설치하세요. 둘 다 켜 두지 마세요.
+전에 `tofu-harness@tofu-harness` 로 설치했고 옮기려면: `claude plugin uninstall tofu-harness@tofu-harness --keep-data` 뒤 tofukyung-plugins 로 설치한다. 둘 다 켜 두지 않는다.
 
 그 다음 에이전트에게: **`하네스 설치해줘`** — 아니면 [`/harness-help`](skills/harness-help/SKILL.md) 로 지금 뭐가 깔려 있는지부터 보면 된다.
 
@@ -54,7 +56,7 @@ claude plugin marketplace add treylom/tofu-harness
 | **뭐가 이미 깔려 있는지** 모르겠다 | [`/harness-help`](skills/harness-help/SKILL.md) — 내 기계를 실측해서 **다음 한 걸음**을 짚어준다 |
 | **새 모델이 나왔고** 내 하네스가 낡았을 수 있다 | [`/harness-audit`](skills/harness-audit/SKILL.md) 를 마감선 걸고 실행 |
 | **Claude Code** 에서 검증 게이트만 쓰고 싶다 | **"프로젝트 관련 훅 설치해줘"** → [`/install-hooks`](skills/install-hooks/SKILL.md). 수동이 편하면 [단계별 설치](hooks/README.md) (~5분) |
-| **Codex** 사용자다 | upstream 플러그인 [`fable-ish-codex`](https://github.com/Pandoll-AI/fable-ish-codex) 설치 — [`codex/README.md`](codex/README.md) |
+| **Codex** 에서 검증 게이트를 쓰고 싶다 | upstream 플러그인 [`fable-ish-codex`](https://github.com/Pandoll-AI/fable-ish-codex) 설치 — [`codex/README.md`](codex/README.md). 스킬만 필요하면 위의 `codex` 두 줄 |
 | 하네스가 일하는 방식을 **정말 이전시키는지 재보고** 싶다 | [`bench/`](bench/) 를 내 모델에 실행 — 결과·방법은 [`bench/results.md`](bench/results.md) |
 
 ### 명령 다섯 개

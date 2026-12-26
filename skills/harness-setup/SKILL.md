@@ -55,11 +55,11 @@ Order matters; later steps import from earlier ones.
 
 The marketplace lists this bundle as `tofable-kit`; the commands are the same. If `tofu-harness@tofu-harness` is already installed, either keep it, or move: `claude plugin uninstall tofu-harness@tofu-harness --keep-data`, then install. Never enable both.
 
-Codex CLI (skills only):
+Codex CLI (skills only). Use this repository's own marketplace: the `tofable-kit` entry in tofukyung-plugins does not install on Codex yet, because the listed name differs from the plugin name (`tofu-harness`).
 
 ```
-codex plugin marketplace add treylom/tofukyung-plugins
-codex plugin add tofable-kit@tofukyung-plugins
+codex plugin marketplace add treylom/tofu-harness
+codex plugin add tofu-harness@tofu-harness
 ```
 
 Tell the user: Claude Code keeps auto-update off for third-party marketplaces at first. We recommend turning it on: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. It applies to every plugin you installed from this marketplace.

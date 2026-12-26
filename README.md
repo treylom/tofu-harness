@@ -21,6 +21,8 @@ Plugin packaging is **skill-only**. The gates under [`hooks/`](hooks/) install s
 
 **The short version: install the plugin, then say _"set up the harness"_ to your agent.** That runs [`/harness-setup`](skills/harness-setup/SKILL.md), which does the whole sequence in order and proves each piece works before claiming it. If you only ever read one line of this README, that's the line.
 
+Enter these in the Claude Code chat, one line at a time:
+
 ```
 /plugin marketplace add treylom/tofukyung-plugins
 /plugin install tofable-kit@tofukyung-plugins
@@ -28,16 +30,16 @@ Plugin packaging is **skill-only**. The gates under [`hooks/`](hooks/) install s
 
 The marketplace lists this plugin as `tofable-kit`. The commands stay the same (`/tofable`, `/harness-setup` …).
 
-On Codex CLI (skills only; we have not trial-run this install):
-
-```
-codex plugin marketplace add treylom/tofukyung-plugins
-codex plugin add tofable-kit@tofukyung-plugins
-```
-
 Claude Code keeps auto-update off for third-party marketplaces at first. We recommend turning it on: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. It applies to every plugin you installed from this marketplace.
 
-Installing straight from this repository's marketplace still works:
+On Codex CLI, install from this repository's own marketplace. The `tofable-kit` entry in tofukyung-plugins does not install on Codex yet: Codex rejects it because the listed name differs from the plugin name (`tofu-harness`). This adds the skills only; for the gates on Codex see `fable-ish-codex` in the table below. We checked the install and that the five skills are listed (codex-cli 0.174.0), but did not run them end to end. In a terminal:
+
+```
+codex plugin marketplace add treylom/tofu-harness
+codex plugin add tofu-harness@tofu-harness
+```
+
+Installing straight from this repository's marketplace still works in Claude Code. The first line goes in a terminal, the second in the chat:
 
 ```
 claude plugin marketplace add treylom/tofu-harness
@@ -54,7 +56,7 @@ Then, in your agent: **`set up the harness`** — or run [`/harness-help`](skill
 | not sure **what's already installed** | run [`/harness-help`](skills/harness-help/SKILL.md) — it measures your machine and names one next step |
 | here because **a new model just shipped** and your harness may be stale | run [`/harness-audit`](skills/harness-audit/SKILL.md) with a deadline |
 | on **Claude Code**, want only the verification gates | say **"install the project hooks"** → [`/install-hooks`](skills/install-hooks/SKILL.md). Prefer doing it by hand? [step-by-step install](hooks/README.md) (~5 min) |
-| on **Codex** | install the upstream plugin [`fable-ish-codex`](https://github.com/Pandoll-AI/fable-ish-codex) — see [`codex/README.md`](codex/README.md) |
+| on **Codex**, want the verification gates | install the upstream plugin [`fable-ish-codex`](https://github.com/Pandoll-AI/fable-ish-codex) — see [`codex/README.md`](codex/README.md). For the skills alone, use the two `codex` lines above |
 | here to **measure** whether a harness transfers a working style | run [`bench/`](bench/) against your own model; method and results in [`bench/results.md`](bench/results.md) |
 
 ### The five commands
