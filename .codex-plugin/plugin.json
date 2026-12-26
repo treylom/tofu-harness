@@ -1,6 +1,6 @@
 {
   "name": "tofu-harness",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Harness discipline for AI agents: the tofable working discipline (/tofable) plus /harness-audit — a deadline-bounded census-verify-repair pass for your harness documents.",
   "author": { "name": "tofukyung" },
   "skills": "./skills/",
