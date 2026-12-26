@@ -32,11 +32,11 @@ Claude Code 대화창에 한 줄씩 입력한다.
 
 Claude Code 는 외부 마켓의 자동 업데이트가 처음에는 꺼져 있다. 켜 두기를 권한다: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. 이 마켓에서 설치한 플러그인에 모두 적용된다.
 
-Codex CLI 에서는 이 저장소의 마켓으로 설치한다. tofukyung-plugins 의 `tofable-kit` 항목은 아직 Codex 에서 설치되지 않는다. 마켓 목록의 이름과 플러그인 이름(`tofu-harness`)이 달라 Codex 가 거절한다. 들어가는 것은 스킬뿐이다. Codex 에서 검증 게이트까지 쓰려면 아래 표의 `fable-ish-codex` 를 본다. 설치와 스킬 다섯 개가 목록에 나오는 것은 codex-cli 0.174.0 에서 확인했고, 스킬을 끝까지 돌려 보지는 않았다. 터미널에서 입력한다.
+Codex CLI 에서는 같은 마켓에 `tofu-harness` 라는 이름으로 있다. 들어가는 것은 스킬뿐이다. Codex 에서 검증 게이트까지 쓰려면 아래 표의 `fable-ish-codex` 를 본다. 설치와 스킬 다섯 개가 목록에 나오는 것은 codex-cli 0.174.0 에서 확인했고, 스킬을 끝까지 돌려 보지는 않았다. 터미널에서 입력한다.
 
 ```
-codex plugin marketplace add treylom/tofu-harness
-codex plugin add tofu-harness@tofu-harness
+codex plugin marketplace add treylom/tofukyung-plugins
+codex plugin add tofu-harness@tofukyung-plugins
 ```
 
 Claude Code 에서 이 저장소의 마켓으로 바로 설치하는 방법도 그대로 된다. 첫 줄은 터미널에서, 둘째 줄은 대화창에서 입력한다.

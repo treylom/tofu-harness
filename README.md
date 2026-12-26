@@ -32,11 +32,11 @@ The marketplace lists this plugin as `tofable-kit`. The commands stay the same (
 
 Claude Code keeps auto-update off for third-party marketplaces at first. We recommend turning it on: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. It applies to every plugin you installed from this marketplace.
 
-On Codex CLI, install from this repository's own marketplace. The `tofable-kit` entry in tofukyung-plugins does not install on Codex yet: Codex rejects it because the listed name differs from the plugin name (`tofu-harness`). This adds the skills only; for the gates on Codex see `fable-ish-codex` in the table below. We checked the install and that the five skills are listed (codex-cli 0.174.0), but did not run them end to end. In a terminal:
+On Codex CLI, the same marketplace lists it as `tofu-harness`. This adds the skills only; for the gates on Codex see `fable-ish-codex` in the table below. We checked the install and that the five skills are listed (codex-cli 0.174.0), but did not run them end to end. In a terminal:
 
 ```
-codex plugin marketplace add treylom/tofu-harness
-codex plugin add tofu-harness@tofu-harness
+codex plugin marketplace add treylom/tofukyung-plugins
+codex plugin add tofu-harness@tofukyung-plugins
 ```
 
 Installing straight from this repository's marketplace still works in Claude Code. The first line goes in a terminal, the second in the chat:
